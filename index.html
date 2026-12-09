@@ -27,7 +27,7 @@
   <header class="mb-6">
     <h1 class="text-3xl font-bold text-slate-900">KSC RFI 2026 – Florida Space Research Consortium</h1>
     <p class="text-lg text-slate-600 mt-1">Queryable Capability Database from Member Responses to RFI-KSC-ResearchCollaboration-2026</p>
-    <p class="text-sm text-slate-500 mt-2">Amalgamated responses from 7 FSRC members. Filter by university, KSC topic, or search researchers / facilities / text. Click a researcher name on a card to filter results. Email links are available in the detail view and the All Contacts list.</p>
+    <p class="text-sm text-slate-500 mt-2">Amalgamated responses from 7 FSRC members. Filter by university, KSC topic, or search researchers / facilities / text. Click a researcher name on a card to filter results. Email links are available in the detail view and the <a href="#" id="header-contacts-link" class="text-blue-600 hover:underline">All Contacts list</a>.</p>
     <div class="flex flex-wrap gap-4 mt-4 text-sm">
       <span class="bg-white px-3 py-1 rounded-full shadow-sm border">7 Universities</span>
       <span class="bg-white px-3 py-1 rounded-full shadow-sm border">7 KSC Topics</span>
@@ -925,6 +925,10 @@ document.getElementById('modal').addEventListener('click', (e) => {
 document.getElementById('filter-uni').addEventListener('change', render);
 document.getElementById('filter-topic').addEventListener('change', render);
 document.getElementById('search').addEventListener('input', render);
+document.getElementById('header-contacts-link').addEventListener('click', (e) => {
+  e.preventDefault();
+  openContacts();
+});
 document.getElementById('show-contacts').addEventListener('click', openContacts);
 document.getElementById('contacts-modal-close').addEventListener('click', closeContacts);
 document.getElementById('contacts-modal').addEventListener('click', (e) => {
