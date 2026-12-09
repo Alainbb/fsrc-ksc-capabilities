@@ -57,7 +57,10 @@
     </div>
     <div class="flex justify-between items-center mt-3 text-sm">
       <div id="result-count" class="text-slate-600"></div>
-      <button id="reset" class="text-blue-600 hover:underline">Reset filters</button>
+      <div class="flex gap-4">
+        <button id="show-contacts" class="text-blue-600 hover:underline">All Contacts</button>
+        <button id="reset" class="text-blue-600 hover:underline">Reset filters</button>
+      </div>
     </div>
   </div>
 
@@ -65,8 +68,16 @@
   <div id="results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 </div>
 
-<!-- Modal -->
-<div id="modal" class="fixed inset-0 bg-black/50 modal hidden items-center justify-center p-4 z-50">
+<!-- Contacts Modal -->
+<div id="contacts-modal" class="fixed inset-0 bg-black/50 modal hidden items-center justify-center p-4 z-50">
+  <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div class="sticky top-0 bg-white border-b px-6 py-4 flex justify-between items-center">
+      <h2 class="text-xl font-bold">All Contacts from Submissions</h2>
+      <button id="contacts-modal-close" class="text-2xl leading-none text-slate-400 hover:text-slate-700">&times;</button>
+    </div>
+    <div id="contacts-body" class="px-6 py-4"></div>
+  </div>
+</div>
   <div class="bg-white rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
     <div class="sticky top-0 bg-white border-b px-6 py-4 flex justify-between items-start">
       <div>
@@ -157,9 +168,9 @@ const emailMap = {
   "George Booth": "george.booth@ucf.edu"
 };
 
-function makeResearcherLink(name) {
+function makeResearcherLink(name, asMailto = true) {
   const email = emailMap[name];
-  if (email) {
+  if (asMailto && email) {
     return `<a href="mailto:${email}" class="researcher-tag inline-block bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs px-2 py-0.5 rounded mr-1 mb-1 underline decoration-dotted" title="Email ${name}" onclick="event.stopPropagation()">${name}</a>`;
   }
   return `<span class="researcher-tag inline-block bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded mr-1 mb-1" data-name="${name}">${name}</span>`;
@@ -800,7 +811,7 @@ function strengthClass(s) {
 }
 
 function renderCard(entry) {
-  const researchers = entry.researchers.slice(0, 4).map(r => makeResearcherLink(r)).join('');
+  const researchers = entry.researchers.slice(0, 4).map(r => makeResearcherLink(r, false)).join('');
   const more = entry.researchers.length > 4 ? `<span class="text-xs text-slate-400">+${entry.researchers.length - 4} more</span>` : '';
   const counts = `${entry.researchers.length} researcher${entry.researchers.length !== 1 ? 's' : ''} · ${entry.facilities.length} facilit${entry.facilities.length !== 1 ? 'ies' : 'y'}`;
   return `
@@ -897,6 +908,52 @@ document.getElementById('modal').addEventListener('click', (e) => {
 document.getElementById('filter-uni').addEventListener('change', render);
 document.getElementById('filter-topic').addEventListener('change', render);
 document.getElementById('search').addEventListener('input', render);
+document.getElementById('show-contacts').addEventListener('click', openContacts);
+document.getElementById('contacts-modal-close').addEventListener('click', closeContacts);
+document.getElementById('contacts-modal').addEventListener('click', (e) => {
+  if (e.target.id === 'contacts-modal') closeContacts();
+});
+
+function openContacts() {
+  const body = document.getElementById('contacts-body');
+  // Group by university for cleaner display
+  const groups = {
+    "ERAU": [],
+    "FIU": [],
+    "FAMU": [],
+    "UCF": [],
+    "Other": []
+  };
+  Object.entries(emailMap).forEach(([name, email]) => {
+    let uni = "Other";
+    if (email.includes("@erau.edu")) uni = "ERAU";
+    else if (email.includes("@fiu.edu")) uni = "FIU";
+    else if (email.includes("@famu.edu")) uni = "FAMU";
+    else if (email.includes("@ucf.edu")) uni = "UCF";
+    groups[uni].push({ name, email });
+  });
+
+  let html = '<p class="text-sm text-slate-500 mb-4">All email addresses extracted from the original RFI submissions. Click any name to email.</p>';
+  for (const [uni, contacts] of Object.entries(groups)) {
+    if (contacts.length === 0) continue;
+    contacts.sort((a, b) => a.name.localeCompare(b.name));
+    html += `<h3 class="font-semibold text-slate-800 mt-6 mb-2">${uni} (${contacts.length})</h3>`;
+    html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-2">';
+    contacts.forEach(c => {
+      html += `<div class="text-sm"><a href="mailto:${c.email}" class="text-blue-600 hover:underline">${c.name}</a> <span class="text-slate-400 text-xs">${c.email}</span></div>`;
+    });
+    html += '</div>';
+  }
+  body.innerHTML = html;
+  document.getElementById('contacts-modal').classList.remove('hidden');
+  document.getElementById('contacts-modal').classList.add('flex');
+}
+
+function closeContacts() {
+  document.getElementById('contacts-modal').classList.add('hidden');
+  document.getElementById('contacts-modal').classList.remove('flex');
+}
+
 document.getElementById('reset').addEventListener('click', () => {
   uniSelect.value = '';
   topicSelect.value = '';
