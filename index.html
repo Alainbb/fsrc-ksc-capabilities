@@ -27,7 +27,7 @@
   <header class="mb-6">
     <h1 class="text-3xl font-bold text-slate-900">KSC RFI 2026 – Florida Space Research Consortium</h1>
     <p class="text-lg text-slate-600 mt-1">Queryable Capability Database from Member Responses to RFI-KSC-ResearchCollaboration-2026</p>
-    <p class="text-sm text-slate-500 mt-2">Amalgamated responses from 7 FSRC members. Filter by university, KSC topic, or search researchers / facilities / text. Click any card for full details.</p>
+    <p class="text-sm text-slate-500 mt-2">Amalgamated responses from 7 FSRC members. Filter by university, KSC topic, or search researchers / facilities / text. Click any card for full details. Researcher names with known emails (from the original submissions) are clickable mailto links.</p>
     <div class="flex flex-wrap gap-4 mt-4 text-sm">
       <span class="bg-white px-3 py-1 rounded-full shadow-sm border">7 Universities</span>
       <span class="bg-white px-3 py-1 rounded-full shadow-sm border">7 KSC Topics</span>
@@ -91,6 +91,79 @@ const TOPICS = [
 ];
 
 const UNIVERSITIES = ["FAMU", "FIU", "FSU", "FIT", "UCF", "UF", "ERAU"];
+
+// Email mappings from original RFI responses (where provided)
+const emailMap = {
+  // ERAU primary + faculty directory
+  "Michael P. Kinzel": "kinzelm@erau.edu",
+  "Michael Kinzel": "kinzelm@erau.edu",
+  "Aroh Barjatya": "barjatya@erau.edu",
+  "Sandra Boetcher": "sandra.boetcher@erau.edu",
+  "David Canales Garcia": "canaled4@erau.edu",
+  "Hugo Castillo": "hugo.castillo@erau.edu",
+  "Christopher Shneider Cerqueira": "cerqueic@erau.edu",
+  "Marc Compere": "comperem@erau.edu",
+  "Eric Coyle": "eric.coyle@erau.edu",
+  "Kshitija Deshpande": "deshpank@erau.edu",
+  "Marwa M. H. El-Sayed": "elsayedm@erau.edu",
+  "Ghada Ellithy": "ellithyg@erau.edu",
+  "Larry Fineberg": "fineberl@erau.edu",
+  "Sathya Gangadharan": "sathya@erau.edu",
+  "Anouck R. Girard": "girarda3@erau.edu",
+  "Ebenezer P. Gnanamanickam": "gnanamae@erau.edu",
+  "Christopher Grant": "grantch@erau.edu",
+  "Ashok Gurjar": "ashok.gurjar@erau.edu",
+  "Yizhou Jiang": "jiangy5@erau.edu",
+  "Cassandra Juran": "juranc@erau.edu",
+  "Joseph R. Keebler": "keeblerj@erau.edu",
+  "Cagri Kilic": "cagri.kilic@erau.edu",
+  "Daewon Kim": "daewon.kim@erau.edu",
+  "Yabin Liao": "yabin.liao@erau.edu",
+  "Alan Liu": "alan.liu@erau.edu",
+  "Pedro J. Llanos": "llanosp@erau.edu",
+  "Reda R. Mankbadi": "mankbadr@erau.edu",
+  "Hever Moncayo": "hever.moncayo@erau.edu",
+  "Sirish Namilae": "sirish.namilae@erau.edu",
+  "Amber M. Paul": "amber.paul@erau.edu",
+  "Richard J. Prazenica": "richard.prazenica@erau.edu",
+  "Seetha Raghavan": "seetha.raghavan@erau.edu",
+  "Mark Ricklick": "mark.ricklick@erau.edu",
+  "Emel Sen Kilic": "senkilie@erau.edu",
+  "Christine Dailey Walck": "daileyc1@erau.edu",
+  "Di Wu": "wud2@erau.edu",
+  "Yue Zhou": "yue.zhou@erau.edu",
+  // FIU
+  "William Anderson Jr.": "andersow@fiu.edu",
+  "William Anderson": "andersow@fiu.edu",
+  "Daniela Radu": "dradu@fiu.edu",
+  "Daniela R. Radu": "dradu@fiu.edu",
+  "Cheng-Yu Lai": "clai@fiu.edu",
+  "Alicia Aron Boymelgreen": "aboymelg@fiu.edu",
+  "Osama Mohammed": "mohammed@fiu.edu",
+  "Ibrahim Tansel": "tanseli@fiu.edu",
+  "Sabri Tosunoglu": "tosun@fiu.edu",
+  "Dwayne McDaniel": "mcdaniel@fiu.edu",
+  "Berrin Tansel": "tanselb@fiu.edu",
+  "Shabnam Rezapour": "srezapou@fiu.edu",
+  "Tanaji Paul": "tpaul@fiu.edu",
+  "Tyler Dolmetsch": "tdolmets@fiu.edu",
+  "John Volakis": "jvolakis@fiu.edu",
+  "Stavros Georgakopoulos": "georgako@fiu.edu",
+  "Stavros Georgakopulos": "georgako@fiu.edu",
+  // FAMU
+  "David Teek": "david.teek@famu.edu",
+  "Gloria Spradley-Brown": "sponsor@famu.edu",
+  // UCF
+  "George Booth": "george.booth@ucf.edu"
+};
+
+function makeResearcherLink(name) {
+  const email = emailMap[name];
+  if (email) {
+    return `<a href="mailto:${email}" class="researcher-tag inline-block bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs px-2 py-0.5 rounded mr-1 mb-1 underline decoration-dotted" title="Email ${name}" onclick="event.stopPropagation()">${name}</a>`;
+  }
+  return `<span class="researcher-tag inline-block bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded mr-1 mb-1" data-name="${name}">${name}</span>`;
+}
 
 const data = [
   // ===== FAMU =====
@@ -715,19 +788,26 @@ TOPICS.forEach(t => {
 
 document.getElementById('entry-count').textContent = data.length + ' entries';
 
+function linkifyContact(text) {
+  if (!text) return '';
+  // Turn any email in the contact string into a mailto link
+  return text.replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1" class="text-blue-600 underline">$1</a>');
+}
+
 function strengthClass(s) {
   if (!s) return 'strength-Responding';
   return 'strength-' + s.replace(/\s+/g, '');
 }
 
 function renderCard(entry) {
-  const researchers = entry.researchers.slice(0, 4).map(r => `<span class="researcher-tag inline-block bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded mr-1 mb-1" data-name="${r}">${r}</span>`).join('');
+  const researchers = entry.researchers.slice(0, 4).map(r => makeResearcherLink(r)).join('');
   const more = entry.researchers.length > 4 ? `<span class="text-xs text-slate-400">+${entry.researchers.length - 4} more</span>` : '';
+  const counts = `${entry.researchers.length} researcher${entry.researchers.length !== 1 ? 's' : ''} · ${entry.facilities.length} facilit${entry.facilities.length !== 1 ? 'ies' : 'y'}`;
   return `
     <div class="card bg-white rounded-xl shadow-sm border p-4 cursor-pointer" data-id="${entry.id}">
       <div class="flex justify-between items-start mb-2">
         <span class="text-xs font-semibold text-blue-600">${entry.university}</span>
-        <span class="badge ${strengthClass(entry.strength)}">${entry.strength || 'Responding'}</span>
+        <span class="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded">${counts}</span>
       </div>
       <h3 class="font-semibold text-slate-900 mb-2 leading-tight">${entry.topic}</h3>
       <p class="text-sm text-slate-600 mb-3 line-clamp-3">${entry.summary}</p>
@@ -768,10 +848,10 @@ function render() {
   container.querySelectorAll('.card').forEach(card => {
     card.addEventListener('click', () => openModal(card.dataset.id));
   });
-  container.querySelectorAll('.researcher-tag').forEach(tag => {
+  container.querySelectorAll('.researcher-tag:not(a)').forEach(tag => {
     tag.addEventListener('click', (ev) => {
       ev.stopPropagation();
-      document.getElementById('search').value = tag.dataset.name;
+      document.getElementById('search').value = tag.dataset.name || tag.textContent.trim();
       render();
     });
   });
@@ -784,9 +864,9 @@ function openModal(id) {
   document.getElementById('modal-title').textContent = entry.topic;
   const body = document.getElementById('modal-body');
   body.innerHTML = `
-    <div class="flex items-center gap-2">
-      <span class="badge ${strengthClass(entry.strength)}">${entry.strength || 'Responding'}</span>
+    <div class="flex items-center gap-2 mb-2">
       <span class="text-sm text-slate-500">${entry.university}</span>
+      <span class="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded">${entry.researchers.length} researcher${entry.researchers.length !== 1 ? 's' : ''} · ${entry.facilities.length} facilit${entry.facilities.length !== 1 ? 'ies' : 'y'}</span>
     </div>
     <div>
       <h4 class="font-semibold text-slate-700 mb-1">Summary</h4>
@@ -796,10 +876,10 @@ function openModal(id) {
       <h4 class="font-semibold text-slate-700 mb-1">Description</h4>
       <p class="whitespace-pre-line">${entry.description}</p>
     </div>
-    ${entry.researchers.length ? `<div><h4 class="font-semibold text-slate-700 mb-1">Key Researchers / Leads</h4><div class="flex flex-wrap gap-1">${entry.researchers.map(r => `<span class="bg-slate-100 text-xs px-2 py-1 rounded">${r}</span>`).join('')}</div></div>` : ''}
+    ${entry.researchers.length ? `<div><h4 class="font-semibold text-slate-700 mb-1">Key Researchers / Leads</h4><div class="flex flex-wrap gap-1">${entry.researchers.map(r => makeResearcherLink(r)).join('')}</div></div>` : ''}
     ${entry.facilities.length ? `<div><h4 class="font-semibold text-slate-700 mb-1">Key Facilities</h4><ul class="list-disc list-inside text-slate-600">${entry.facilities.map(f => `<li>${f}</li>`).join('')}</ul></div>` : ''}
     ${entry.projects && entry.projects.length ? `<div><h4 class="font-semibold text-slate-700 mb-1">Related Projects / Submissions</h4><ul class="list-disc list-inside text-slate-600">${entry.projects.map(p => `<li>${p}</li>`).join('')}</ul></div>` : ''}
-    ${entry.contact ? `<div class="pt-2 border-t"><h4 class="font-semibold text-slate-700 mb-1">Contact</h4><p>${entry.contact}</p></div>` : ''}
+    ${entry.contact ? `<div class="pt-2 border-t"><h4 class="font-semibold text-slate-700 mb-1">Contact</h4><p>${linkifyContact(entry.contact)}</p></div>` : ''}
   `;
   document.getElementById('modal').classList.remove('hidden');
   document.getElementById('modal').classList.add('flex');
