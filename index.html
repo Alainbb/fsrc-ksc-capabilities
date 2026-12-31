@@ -27,7 +27,7 @@
   <header class="mb-6">
     <h1 class="text-3xl font-bold text-slate-900">KSC RFI 2026 – Florida Space Research Consortium</h1>
     <p class="text-lg text-slate-600 mt-1">Queryable Capability Database from Member Responses to RFI-KSC-ResearchCollaboration-2026</p>
-    <p class="text-sm text-slate-500 mt-2">Amalgamated responses from 7 FSRC members. Filter by university, KSC topic, or search researchers / facilities / text. Click a researcher name on a card to filter results. Email links are available in the detail view and the <a href="#" id="header-contacts-link" class="text-blue-600 hover:underline">All Contacts list</a>.</p>
+    <p class="text-sm text-slate-500 mt-2">Amalgamated responses from 7 FSRC members. All capability data is current as of 20 November 2026 (KSC RFI response deadline). Researcher lists reflect the full set of named experts from each submission (nothing truncated). Filter by university, KSC topic, or search researchers / facilities / text. Click a researcher name on a card to filter results. Full original RFI responses are available for download below. Email links are available in the detail view and the <a href="#" id="header-contacts-link" class="text-blue-600 hover:underline">All Contacts list</a>.</p>
     <div class="flex flex-wrap gap-4 mt-4 text-sm">
       <span class="bg-white px-3 py-1 rounded-full shadow-sm border">7 Universities</span>
       <span class="bg-white px-3 py-1 rounded-full shadow-sm border">7 KSC Topics</span>
@@ -198,6 +198,7 @@ const data = [
   {
     id: "famu-crop",
     university: "FAMU",
+    asOf: "2026-11-20",
     topic: "Crop Production and Management",
     strength: "Strong",
     researchers: ["Satyanarayan Dev", "Ashvini Chauhan", "Victor Ibeanusi", "Jamel Ali", "Mandip Sachdeva"],
@@ -210,6 +211,7 @@ const data = [
   {
     id: "famu-dust",
     university: "FAMU",
+    asOf: "2026-11-20",
     topic: "Dust Mitigation",
     strength: "Adjacent",
     researchers: ["Subramanian Ramakrishnan", "Tarik Dickens"],
@@ -222,6 +224,7 @@ const data = [
   {
     id: "famu-isru",
     university: "FAMU",
+    asOf: "2026-11-20",
     topic: "In-Situ Resource Utilization (ISRU)",
     strength: "Strong",
     researchers: ["Tarik Dickens", "Sungmoon Jung", "Beni Bahadur Dangi", "Jamel Ali"],
@@ -234,6 +237,7 @@ const data = [
   {
     id: "famu-space",
     university: "FAMU",
+    asOf: "2026-11-20",
     topic: "In-Space and Surface Systems",
     strength: "Established",
     researchers: ["Subramanian Ramakrishnan", "Tarik Dickens", "Shreyas Balachandran", "Carl Moore", "Jonathan Clark", "Jinwei Liu"],
@@ -246,6 +250,7 @@ const data = [
   {
     id: "famu-ground",
     university: "FAMU",
+    asOf: "2026-11-20",
     topic: "Ground Systems",
     strength: "Strong",
     researchers: ["Shreyas Balachandran"],
@@ -258,6 +263,7 @@ const data = [
   {
     id: "famu-instruments",
     university: "FAMU",
+    asOf: "2026-11-20",
     topic: "Scientific Instruments for Exploration",
     strength: "Established",
     researchers: ["Beni Bahadur Dangi"],
@@ -270,6 +276,7 @@ const data = [
   {
     id: "famu-waste",
     university: "FAMU",
+    asOf: "2026-11-20",
     topic: "Waste Management and Logistics Reduction",
     strength: "Strong",
     researchers: ["Victor Ibeanusi", "Ashvini Chauhan", "Satyanarayan Dev"],
@@ -284,6 +291,7 @@ const data = [
   {
     id: "fiu-crop",
     university: "FIU",
+    asOf: "2026-11-20",
     topic: "Crop Production and Management",
     strength: "Responding",
     researchers: ["Cheng-Yu Lai"],
@@ -296,6 +304,7 @@ const data = [
   {
     id: "fiu-dust",
     university: "FIU",
+    asOf: "2026-11-20",
     topic: "Dust Mitigation",
     strength: "Responding",
     researchers: ["Daniela Radu", "Cheng-Yu Lai", "Alicia Aron Boymelgreen"],
@@ -308,6 +317,7 @@ const data = [
   {
     id: "fiu-isru",
     university: "FIU",
+    asOf: "2026-11-20",
     topic: "In-Situ Resource Utilization (ISRU)",
     strength: "Responding",
     researchers: ["Osama Mohammed", "Cheng-Yu Lai", "Dwayne McDaniel"],
@@ -320,6 +330,7 @@ const data = [
   {
     id: "fiu-space",
     university: "FIU",
+    asOf: "2026-11-20",
     topic: "In-Space and Surface Systems",
     strength: "Responding",
     researchers: ["Daniela Radu", "Osama Mohammed", "Alicia Aron Boymelgreen", "Ibrahim Tansel", "Sabri Tosunoglu"],
@@ -332,6 +343,7 @@ const data = [
   {
     id: "fiu-ground",
     university: "FIU",
+    asOf: "2026-11-20",
     topic: "Ground Systems",
     strength: "Responding",
     researchers: ["Dwayne McDaniel", "John Volakis", "Stavros Georgakopoulos", "Tanaji Paul", "Osama Mohammed"],
@@ -344,6 +356,7 @@ const data = [
   {
     id: "fiu-instruments",
     university: "FIU",
+    asOf: "2026-11-20",
     topic: "Scientific Instruments for Exploration",
     strength: "Responding",
     researchers: ["Alicia Aron Boymelgreen", "Daniela Radu", "Dwayne McDaniel"],
@@ -356,6 +369,7 @@ const data = [
   {
     id: "fiu-waste",
     university: "FIU",
+    asOf: "2026-11-20",
     topic: "Waste Management and Logistics Reduction",
     strength: "Responding",
     researchers: ["Berrin Tansel", "Shabnam Rezapour", "Cheng-Yu Lai", "Dwayne McDaniel"],
@@ -370,6 +384,7 @@ const data = [
   {
     id: "fsu-crop",
     university: "FSU",
+    asOf: "2026-11-20",
     topic: "Crop Production and Management",
     strength: "Responding",
     researchers: ["Department of Biological Science", "CISCOR", "HPMI"],
@@ -382,6 +397,7 @@ const data = [
   {
     id: "fsu-dust",
     university: "FSU",
+    asOf: "2026-11-20",
     topic: "Dust Mitigation",
     strength: "Responding",
     researchers: ["HPMI", "CISCOR", "FCAAP", "CAPS", "MagLab"],
@@ -394,6 +410,7 @@ const data = [
   {
     id: "fsu-isru",
     university: "FSU",
+    asOf: "2026-11-20",
     topic: "In-Situ Resource Utilization (ISRU)",
     strength: "Responding",
     researchers: ["HPMI", "MagLab", "CISCOR", "CAPS"],
@@ -406,6 +423,7 @@ const data = [
   {
     id: "fsu-space",
     university: "FSU",
+    asOf: "2026-11-20",
     topic: "In-Space and Surface Systems",
     strength: "Responding",
     researchers: ["HPMI", "CISCOR", "CAPS", "ASC"],
@@ -418,6 +436,7 @@ const data = [
   {
     id: "fsu-ground",
     university: "FSU",
+    asOf: "2026-11-20",
     topic: "Ground Systems",
     strength: "Responding",
     researchers: ["RIDER", "CAPS", "FCAAP", "CISCOR"],
@@ -430,6 +449,7 @@ const data = [
   {
     id: "fsu-instruments",
     university: "FSU",
+    asOf: "2026-11-20",
     topic: "Scientific Instruments for Exploration",
     strength: "Responding",
     researchers: ["MagLab", "HPMI", "ASC", "CISCOR", "Quantum Initiative"],
@@ -442,6 +462,7 @@ const data = [
   {
     id: "fsu-waste",
     university: "FSU",
+    asOf: "2026-11-20",
     topic: "Waste Management and Logistics Reduction",
     strength: "Responding",
     researchers: ["HPMI", "CISCOR", "RIDER", "CAPS"],
@@ -456,6 +477,7 @@ const data = [
   {
     id: "fit-crop",
     university: "FIT",
+    asOf: "2026-11-20",
     topic: "Crop Production and Management",
     strength: "Responding",
     researchers: ["John Z. Kiss", "Drew Palmer"],
@@ -468,6 +490,7 @@ const data = [
   {
     id: "fit-dust",
     university: "FIT",
+    asOf: "2026-11-20",
     topic: "Dust Mitigation",
     strength: "Responding",
     researchers: ["Toufiq Reza"],
@@ -480,6 +503,7 @@ const data = [
   {
     id: "fit-isru",
     university: "FIT",
+    asOf: "2026-11-20",
     topic: "In-Situ Resource Utilization (ISRU)",
     strength: "Responding",
     researchers: ["Drew Palmer"],
@@ -492,6 +516,7 @@ const data = [
   {
     id: "fit-space",
     university: "FIT",
+    asOf: "2026-11-20",
     topic: "In-Space and Surface Systems",
     strength: "Responding",
     researchers: ["Kunal Mitra", "Madhur Tiwari", "Ryan White", "Hector Gutierrez"],
@@ -504,6 +529,7 @@ const data = [
   {
     id: "fit-ground",
     university: "FIT",
+    asOf: "2026-11-20",
     topic: "Ground Systems",
     strength: "Responding",
     researchers: ["Hamid Rassoul", "Madhur Tiwari", "Ryan White"],
@@ -516,6 +542,7 @@ const data = [
   {
     id: "fit-instruments",
     university: "FIT",
+    asOf: "2026-11-20",
     topic: "Scientific Instruments for Exploration",
     strength: "NotResponding",
     researchers: [],
@@ -528,6 +555,7 @@ const data = [
   {
     id: "fit-waste",
     university: "FIT",
+    asOf: "2026-11-20",
     topic: "Waste Management and Logistics Reduction",
     strength: "NotResponding",
     researchers: [],
@@ -542,6 +570,7 @@ const data = [
   {
     id: "ucf-crop",
     university: "UCF",
+    asOf: "2026-11-20",
     topic: "Crop Production and Management",
     strength: "NotResponding",
     researchers: [],
@@ -554,6 +583,7 @@ const data = [
   {
     id: "ucf-dust",
     university: "UCF",
+    asOf: "2026-11-20",
     topic: "Dust Mitigation",
     strength: "Strong",
     researchers: ["Adrienne Dove", "Joshua Colwell", "Julie Brisset", "Lei Zhai", "Philip Metzger", "Paula do Vale Pereira"],
@@ -566,6 +596,7 @@ const data = [
   {
     id: "ucf-isru",
     university: "UCF",
+    asOf: "2026-11-20",
     topic: "In-Situ Resource Utilization (ISRU)",
     strength: "Strong",
     researchers: ["Philip Metzger", "Julie Brisset", "Daniel Britt", "Ranajay Ghosh", "Ryan Ogliore"],
@@ -578,6 +609,7 @@ const data = [
   {
     id: "ucf-space",
     university: "UCF",
+    asOf: "2026-11-20",
     topic: "In-Space and Surface Systems",
     strength: "Strong",
     researchers: ["Philip Metzger", "Chris Iannello", "Julie Brisset", "Ranajay Ghosh", "Luis Rabelo", "Paula do Vale Pereira", "Michael Lucas", "Jared Long-Fox"],
@@ -590,6 +622,7 @@ const data = [
   {
     id: "ucf-ground",
     university: "UCF",
+    asOf: "2026-11-20",
     topic: "Ground Systems",
     strength: "Responding",
     researchers: ["Kareem Ahmed", "Jihua Gou", "Chris Iannello", "Reza Abdolvand", "Adan Vela", "Philip Metzger"],
@@ -602,6 +635,7 @@ const data = [
   {
     id: "ucf-instruments",
     university: "UCF",
+    asOf: "2026-11-20",
     topic: "Scientific Instruments for Exploration",
     strength: "Strong",
     researchers: ["Kerri Donaldson Hanna", "Adrienne Dove", "Philip Metzger", "Julie Brisset", "Stephen Eikenberry", "Reza Abdolvand", "Ryan Ogliore"],
@@ -614,6 +648,7 @@ const data = [
   {
     id: "ucf-waste",
     university: "UCF",
+    asOf: "2026-11-20",
     topic: "Waste Management and Logistics Reduction",
     strength: "Limited",
     researchers: ["Anthony Morales", "Sung Min Jo", "David Mitchell"],
@@ -628,21 +663,23 @@ const data = [
   {
     id: "uf-crop",
     university: "UF",
+    asOf: "2026-11-20",
     topic: "Crop Production and Management",
     strength: "Strong",
-    researchers: ["Robert Ferl", "Anna-Lisa Paul", "Catalin Voiniciuc", "Wagner Vendrame", "Melanie Correll", "Tie Liu", "Kevin Folta", "Jamie Foster", "Nils Averesch", "Thomas Burks"],
+    researchers: ["Robert Ferl", "Anna-Lisa Paul", "Catalin Voiniciuc", "Wagner Vendrame", "Melanie Correll", "Gerrit Hoogenboom", "Tie Liu", "Kevin Folta", "Jamie Foster", "Nils Averesch", "Julie Maupin-Furlow", "Kelly Rice", "Mariola Ferraro", "Young Gu Her", "Sarah Doore", "Kevin Padilla Begcy", "Thomas Burks", "Clyde Fraisse", "Ziynet Boz", "Jasmeet Judge", "Yousong Ding", "Amor Menezes", "Siobhan Malany", "Uttara Samarakoon", "Xingwang Yu", "Seunghyun Choi", "André Bueno Gama", "Di Yang"],
     facilities: ["Space Life Science Laboratory at Exploration Park", "UF/IFAS controlled-environment agriculture", "Interdisciplinary Center for Biotechnology Research", "Astraeus Space Institute"],
     summary: "Long-duration heritage in plant space biology, microgravity research, ISS and suborbital payloads. Controlled-environment agriculture, crop modeling, plant genetics, agricultural robotics, plant-microbe systems.",
-    description: "Ferl and Paul: extensive NASA flight heritage in plant molecular genetics and spaceflight responses; lunar regolith growth studies. Voiniciuc: synthetic biology for nutrient-dense microgreens. Averesch and Foster: microbial systems and biomanufacturing. Burks: agricultural robotics. Full catalog lists 20+ faculty. Presence at Exploration Park near KSC.",
+    description: "Ferl and Paul: extensive NASA flight heritage in plant molecular genetics and spaceflight responses; lunar regolith growth studies. Voiniciuc: synthetic biology for nutrient-dense microgreens. Averesch and Foster: microbial systems and biomanufacturing. Burks: agricultural robotics. Complete roster of named faculty from the submitted catalog is listed. Presence at Exploration Park near KSC.",
     projects: ["Multiple Shuttle/ISS plant experiments", "Lunar regolith plant growth studies"],
     contact: "UF Astraeus Space Institute / Capability Catalog"
   },
   {
     id: "uf-dust",
     university: "UF",
+    asOf: "2026-11-20",
     topic: "Dust Mitigation",
     strength: "Responding",
-    researchers: ["Amy Williams", "Amlan Biswas", "Jennifer Andrew", "Subrata Roy", "Sanjeev Koppal", "Alina Zare", "Juan Claudio Nino"],
+    researchers: ["Amy Williams", "Amlan Biswas", "James Hamlin", "David Tanner", "Kamran Mohseni", "Yoonseok Lee", "Jennifer Andrew", "Juan Claudio Nino", "Michael Tonks", "Christopher McDevitt", "Kirk Ziegler", "Sanjeev Koppal", "Alina Zare", "Navid Asadi", "Subrata Roy", "Raymond Issa", "Eric Jing Du"],
     facilities: ["Materials characterization", "Plasma systems", "Computer vision labs"],
     summary: "Electrostatics, plasma systems, surface physics, coatings, nanomaterials, particle/regolith science, computer vision for degraded visual environments.",
     description: "Williams: planetary geology and regolith characterization. Plasma and electrostatic dust-removal concepts (Roy, McDevitt). Functional coatings and magnetic materials (Andrew). Computer vision and hyperspectral imaging for dust detection and navigation through dust (Koppal, Zare).",
@@ -652,9 +689,10 @@ const data = [
   {
     id: "uf-isru",
     university: "UF",
+    asOf: "2026-11-20",
     topic: "In-Situ Resource Utilization (ISRU)",
     strength: "Responding",
-    researchers: ["Amy Williams", "Raymond Issa", "John Schueller", "Carl Crane", "Nils Averesch", "Amor Menezes", "Yijia Gu", "Michael Tonks"],
+    researchers: ["Amy Williams", "Raymond Issa", "John Schueller", "Jaeyun Moon", "Carl Crane", "Jennifer Andrew", "Catalin Voiniciuc", "Michael Tonks", "Assel Aitkaliyeva", "Yijia Gu", "Ravit Silverstein", "Victoria Miller", "Juan Claudio Nino", "Z. Hugh Fan", "Ranga Narayanan", "Jacob Chung", "Youngsup Song", "Sunjae Kim", "Lisa McElwee-White", "Yousong Ding", "Kamran Mohseni", "Nils Averesch", "Julie Maupin-Furlow", "Amor Menezes", "Sanjay Ranka"],
     facilities: ["Construction automation labs", "Materials science", "Synthetic biology"],
     summary: "Resource prospecting and characterization, regolith-based construction and additive manufacturing, robotic excavation, biological ISRU and microbial conversion, high-temperature materials.",
     description: "Issa: construction automation and additive construction from regolith. Schueller and Crane: autonomous excavation and machinery. Averesch and Menezes: biological resource conversion and biomanufacturing. Extensive materials science for extreme environments and recycling.",
@@ -664,9 +702,10 @@ const data = [
   {
     id: "uf-space",
     university: "UF",
+    asOf: "2026-11-20",
     topic: "In-Space and Surface Systems",
     strength: "Responding",
-    researchers: ["Carl Crane", "Norman Fitz-Coy", "Anil Rao", "John Conklin", "Kamran Mohseni", "Raymond Issa", "Amor Menezes"],
+    researchers: ["Carl Crane", "Norman Fitz-Coy", "Anil Rao", "John Conklin", "Jaeyun Moon", "Amor Menezes", "John Schueller", "Peter Ifju", "Patrick Musgrave", "Kamran Mohseni", "Youngsup Song", "Sunjae Kim", "Victoria Miller", "David Arnold", "Sanjeev Koppal", "Alina Zare", "Daniela Oliveira", "Navid Asadi", "Raymond Issa", "Eric Jing Du", "Jennifer Bridge", "Douglas Spearot", "Malisa Sarntinoranont", "Justin Watson", "Curtis Taylor", "Subrata Roy"],
     facilities: ["Robotics and autonomy labs", "Construction management", "Spacecraft dynamics"],
     summary: "Autonomous systems, planetary robotics, construction automation, spacecraft dynamics and controls, thermal-fluid systems, precision mechanisms.",
     description: "Crane: autonomous vehicles and planetary rovers. Fitz-Coy and Rao: orbital dynamics, trajectory optimization, rendezvous. Conklin: precision spacecraft engineering and metrology. Issa and Du: cyber-physical construction and digital twins for surface infrastructure.",
@@ -676,9 +715,10 @@ const data = [
   {
     id: "uf-ground",
     university: "UF",
+    asOf: "2026-11-20",
     topic: "Ground Systems",
     strength: "Responding",
-    researchers: ["Sunjae Kim", "Jacob Chung", "Mark Sheplak", "Navid Asadi", "Alina Zare", "Daniela Oliveira", "Sanjay Ranka"],
+    researchers: ["Sunjae Kim", "Vincent Bindschaedler", "Jacob Chung", "Youngsup Song", "Mark Sheplak", "David Arnold", "Navid Asadi", "Alina Zare", "Nicholas Napoli", "Daniela Oliveira", "Sara Rampazzi", "Sanjay Ranka", "Eric Jing Du", "Patrick Musgrave", "Carl Crane", "James Hamlin", "Yoonseok Lee"],
     facilities: ["Cryogenic and thermal-fluid labs", "MEMS sensors", "AI/ML and cybersecurity"],
     summary: "Cryogenic storage and transfer, thermal-fluid systems, MEMS sensors, predictive maintenance and AI/ML, digital twins, cybersecurity, structural health monitoring.",
     description: "Kim and Chung: cryogenic propellant management and boiling heat transfer. Sheplak: MEMS pressure/flow sensors. Zare and Napoli: anomaly detection and predictive maintenance. Oliveira and Rampazzi: cybersecurity for ground infrastructure. Ranka: optimization and digital twins.",
@@ -688,9 +728,10 @@ const data = [
   {
     id: "uf-instruments",
     university: "UF",
+    asOf: "2026-11-20",
     topic: "Scientific Instruments for Exploration",
     strength: "Strong",
-    researchers: ["John Conklin", "Guido Mueller", "Paul Fulda", "David Tanner", "Amy Williams", "Alina Zare", "Mark Sheplak", "Z. Hugh Fan"],
+    researchers: ["John Conklin", "Guido Mueller", "Paul Fulda", "David Tanner", "Heather Ray", "Sergey Klimenko", "Nicholas Napoli", "Imre Bartos", "Jing Pan", "Amy Williams", "Alina Zare", "Kamran Mohseni", "Sanjeev Koppal", "David Arnold", "Mark Sheplak", "Z. Hugh Fan", "James Baciak", "Andreas Enqvist", "Toshi Nishida", "Juan Claudio Nino", "Navid Asadi", "Tie Liu", "Di Yang", "Keri Hoadley", "Fernando Cruz-Aguirre", "Charles Telesco", "Rafael Guzman", "Adam Ginsburg", "Jason Dittmann", "Desika Narayanan", "Jaehan Bae", "Anthony Gonzalez", "Daichi Hiramatsu", "Jamie Tayar"],
     facilities: ["Precision optics and interferometry (LIGO/LISA heritage)", "MEMS", "Microfluidics", "Astronomy instrumentation"],
     summary: "Precision optical instrumentation, interferometry, spectroscopy, particle/radiation detectors, MEMS, hyperspectral imaging, microfluidics, planetary science instruments.",
     description: "Mueller and Fulda: laser interferometry and gravitational-wave technology (LIGO/LISA). Conklin: precision metrology. Tanner: optical/IR spectroscopy. Extensive astronomy instrumentation (Hoadley, Cruz-Aguirre, etc.). Microfluidic biosensors and radiation detectors.",
@@ -700,9 +741,10 @@ const data = [
   {
     id: "uf-waste",
     university: "UF",
+    asOf: "2026-11-20",
     topic: "Waste Management and Logistics Reduction",
     strength: "Responding",
-    researchers: ["Nils Averesch", "Amor Menezes", "Stephen A. Miller", "Yijia Gu", "Ziynet Boz", "Sanjay Ranka"],
+    researchers: ["Nils Averesch", "Amor Menezes", "Julie Maupin-Furlow", "Yousong Ding", "Guilhem De Hoe", "Heyi Liang", "Angelika Neitzel", "Yijia Gu", "Ziynet Boz", "Sanjay Ranka", "Lisa McElwee-White", "Ranga Narayanan", "Siobhan Malany", "Stephen A. Miller"],
     facilities: ["Synthetic biology labs", "Polymer chemistry", "Food systems engineering"],
     summary: "Biological waste conversion and microbial upcycling, sustainable and recyclable polymers, metal recycling, food-system waste reduction, logistics optimization.",
     description: "Averesch: current KSC-relevant conversion and repurposing of mission materials. Menezes: controlled waste-to-product bioprocesses. Miller and others: recyclable packaging and circular polymers. Boz: food packaging and logistics efficiency. Ranka: inventory and waste-stream optimization.",
@@ -714,6 +756,7 @@ const data = [
   {
     id: "erau-crop",
     university: "ERAU",
+    asOf: "2026-11-20",
     topic: "Crop Production and Management",
     strength: "Responding",
     researchers: ["Christopher Shneider Cerqueira", "Hugo Castillo", "Amber M. Paul", "Emel Sen Kilic", "Cassandra Juran", "Pedro Llanos"],
@@ -726,6 +769,7 @@ const data = [
   {
     id: "erau-dust",
     university: "ERAU",
+    asOf: "2026-11-20",
     topic: "Dust Mitigation",
     strength: "Responding",
     researchers: ["Marwa El-Sayed", "Michael P. Kinzel", "Reda R. Mankbadi", "Seetha Raghavan", "Ebenezer Gnanamanickam"],
@@ -738,6 +782,7 @@ const data = [
   {
     id: "erau-isru",
     university: "ERAU",
+    asOf: "2026-11-20",
     topic: "In-Situ Resource Utilization (ISRU)",
     strength: "Responding",
     researchers: ["Ebenezer Gnanamanickam", "Ghada Ellithy", "Ashok Gurjar", "Susan Allen", "Yue Zhou", "Sirish Namilae"],
@@ -750,6 +795,7 @@ const data = [
   {
     id: "erau-space",
     university: "ERAU",
+    asOf: "2026-11-20",
     topic: "In-Space and Surface Systems",
     strength: "Responding",
     researchers: ["David Canales Garcia", "Christopher Cerqueira", "Cagri Kilic", "Hever Moncayo", "Daewon Kim", "Anouck Girard", "Di Wu", "Eric Coyle"],
@@ -762,6 +808,7 @@ const data = [
   {
     id: "erau-ground",
     university: "ERAU",
+    asOf: "2026-11-20",
     topic: "Ground Systems",
     strength: "Responding",
     researchers: ["Michael P. Kinzel", "Sandra Boetcher", "Mark Ricklick", "Sathya Gangadharan", "Larry Fineberg"],
@@ -774,6 +821,7 @@ const data = [
   {
     id: "erau-instruments",
     university: "ERAU",
+    asOf: "2026-11-20",
     topic: "Scientific Instruments for Exploration",
     strength: "Responding",
     researchers: ["Aroh Barjatya", "Marwa El-Sayed", "Cagri Kilic", "Michael P. Kinzel", "Reda Mankbadi", "Alan Liu", "Kshitija Deshpande", "Pedro Llanos"],
@@ -786,6 +834,7 @@ const data = [
   {
     id: "erau-waste",
     university: "ERAU",
+    asOf: "2026-11-20",
     topic: "Waste Management and Logistics Reduction",
     strength: "Responding",
     researchers: ["Michael P. Kinzel", "Marc Compere", "Hugo Castillo", "Amber M. Paul"],
@@ -840,7 +889,10 @@ function renderCard(entry) {
       <h3 class="font-semibold text-slate-900 mb-2 leading-tight">${entry.topic}</h3>
       <p class="text-sm text-slate-600 mb-3 line-clamp-3">${entry.summary}</p>
       <div class="mb-2">${researchers}${more}</div>
-      <div class="text-xs text-slate-400">Click for full details</div>
+      <div class="flex justify-between items-center mt-2">
+        <span class="text-xs text-slate-400">As of 20 Nov 2026</span>
+        <span class="text-xs text-slate-400">Click for full details</span>
+      </div>
     </div>
   `;
 }
@@ -895,6 +947,7 @@ function openModal(id) {
     <div class="flex items-center gap-2 mb-2">
       <span class="text-sm text-slate-500">${entry.university}</span>
       <span class="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded">${entry.researchers.length} researcher${entry.researchers.length !== 1 ? 's' : ''} · ${entry.facilities.length} facilit${entry.facilities.length !== 1 ? 'ies' : 'y'}</span>
+      <span class="text-xs text-slate-500">As of 20 Nov 2026</span>
     </div>
     <div>
       <h4 class="font-semibold text-slate-700 mb-1">Summary</h4>
