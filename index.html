@@ -1206,7 +1206,7 @@ function openContacts() {
   Object.entries(emailMap).forEach(([name, email]) => {
     const e = email.toLowerCase();
     let uni = "Other";
-    if (e.includes("@ufl.edu") || e.includes("@ece.ufl.edu") || e.includes("@cise.ufl.edu") || e.includes("@phys.ufl.edu")) uni = "UF";
+    if (e.includes("ufl.edu")) uni = "UF";
     else if (e.includes("@famu.edu") || e.includes("@eng.famu.fsu.edu") || e.includes("@eng.fsu.edu")) uni = "FAMU";
     else if (e.includes("@fiu.edu")) uni = "FIU";
     else if (e.includes("@fsu.edu")) uni = "FSU";
