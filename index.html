@@ -1035,20 +1035,27 @@ document.getElementById('contacts-modal').addEventListener('click', (e) => {
 
 function openContacts() {
   const body = document.getElementById('contacts-body');
-  // Group by university for cleaner display
+  // Group by university domain
   const groups = {
-    "ERAU": [],
-    "FIU": [],
+    "UF": [],
     "FAMU": [],
+    "FIU": [],
+    "FSU": [],
+    "FIT": [],
     "UCF": [],
+    "ERAU": [],
     "Other": []
   };
   Object.entries(emailMap).forEach(([name, email]) => {
+    const e = email.toLowerCase();
     let uni = "Other";
-    if (email.includes("@erau.edu")) uni = "ERAU";
-    else if (email.includes("@fiu.edu")) uni = "FIU";
-    else if (email.includes("@famu.edu")) uni = "FAMU";
-    else if (email.includes("@ucf.edu")) uni = "UCF";
+    if (e.includes("@ufl.edu") || e.includes("@ece.ufl.edu") || e.includes("@cise.ufl.edu") || e.includes("@phys.ufl.edu")) uni = "UF";
+    else if (e.includes("@famu.edu") || e.includes("@eng.famu.fsu.edu") || e.includes("@eng.fsu.edu")) uni = "FAMU";
+    else if (e.includes("@fiu.edu")) uni = "FIU";
+    else if (e.includes("@fsu.edu")) uni = "FSU";
+    else if (e.includes("@fit.edu")) uni = "FIT";
+    else if (e.includes("@ucf.edu")) uni = "UCF";
+    else if (e.includes("@erau.edu")) uni = "ERAU";
     groups[uni].push({ name, email });
   });
 
